@@ -2,11 +2,6 @@ packages:
   - 'packages/*'
   - 'website'
 
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - unrs-resolver
-
 # Supply-chain security (migrated from .npmrc 2026-05-07)
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
@@ -30,6 +25,7 @@ minimumReleaseAgeExclude:
   - '@laststance/react-next-eslint-plugin'
 verifyStoreIntegrity: true
 allowBuilds:
+  node-pty: false
   sharp: true
   unrs-resolver: true
 peerDependencyRules:
