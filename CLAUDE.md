@@ -8,6 +8,13 @@ This is an ESLint configuration package (`eslint-config-ts-prefixer`) that provi
 
 ## Essential Commands
 
+### Linting
+
+- `pnpm lint` - Run ESLint on all files
+- `pnpm lint:fix` - Run ESLint with auto-fix enabled
+- `pnpm prettier` - Format all files with Prettier
+- `pnpm test` - Run first-party rule tests (`ts-prefixer/explicit-void-return-type`)
+
 ### Release Process
 
 #### Quick Release
@@ -42,11 +49,25 @@ This interactive CLI tool will:
 
 ## Architecture
 
+### Core Configuration File
+
+- `eslint.config.mjs` - Main ESLint configuration that gets exported as the package entry point
+- `explicit-void-return-type.mjs` - First-party `ts-prefixer/explicit-void-return-type` rule + plugin
+- Uses ESLint's flat config format (v9+)
+- Includes TypeScript, import, and Prettier plugins with carefully selected rules
+- Supports both TypeScript and JavaScript files
+
 ### Release Automation
 
 - Uses `@laststance/npm-publish-tool` for interactive version management
 - `.release-it.json` configures GitHub release creation and npm publish with provenance
 - GitHub Actions CI/CD triggered on push for automated publishing
+
+### Package Structure
+
+- Distributes `eslint.config.mjs` plus `explicit-void-return-type.mjs`
+- ESM-only package with Node.js 22+ requirement
+- Peer dependencies: ESLint v9 or v10 and TypeScript v5 or v6
 
 ## Development Notes
 
@@ -58,3 +79,9 @@ This interactive CLI tool will:
 - Errors on unused variables, `_`-prefixed ones included — the underscore escape (`argsIgnorePattern`) covers arguments only, alongside `after-used` positioning and ignored rest siblings
 - Every rule is `error`, never `warn` — warnings are unenforceable editor noise
 - Strict equality checks and promise handling
+
+### Monorepo Setup
+
+- Uses pnpm workspaces (`pnpm-workspace.yaml`); the documentation website lives in `website/`
+- Husky pre-commit hooks with lint-staged for Prettier formatting
+- pnpm version pinned via the `packageManager` field in `package.json`
